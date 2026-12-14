@@ -1,0 +1,70 @@
+# Builds Rekon Accounting for Windows (.exe installer) and Mac (.zip, Apple chip and Intel)
+# and publishes them as the latest Release. Download links on anodeh.com/products/rekon point at
+# https://github.com/angrypandaweb-blip/rekon-download/releases/latest/download/<file>.
+name: Build and release Rekon desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run dist:win
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: false }
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: dist/Rekon-Setup.exe, if-no-files-found: error }
+
+  mac:
+    # Built on Linux: GitHub's Mac machines are often too busy to start.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run dist:mac
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: false }
+      - name: Install rcodesign (signs Mac apps on Linux)
+        run: cargo install apple-codesign --locked --quiet
+      - name: Sign and zip the Mac apps
+        run: |
+          set -e
+          # Ad-hoc signature: Apple-chip Macs refuse to open apps with no signature at all.
+          for pair in "mac-arm64:AppleChip" "mac:Intel"; do
+            dir="dist/${pair%%:*}"; name="${pair##*:}"
+            rcodesign sign "$dir/Rekon Accounting.app"
+            (cd "$dir" && zip -qry "../Rekon-Mac-$name.zip" "Rekon Accounting.app")
+          done
+          ls -la dist/*.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: mac, path: dist/Rekon-Mac-*.zip, if-no-files-found: error }
+
+  release:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - name: Publish release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e
+          v=$(node -p "require('./package.json').version")
+          gh release delete "v$v" --cleanup-tag -y 2>/dev/null || true
+          gh release create "v$v" out/* --title "Rekon Accounting $v" --latest --notes "Rekon Accounting $v for Windows and Mac. Get it from https://www.anodeh.com/products/rekon
+
+          - **Windows**: download Rekon-Setup.exe and run it.
+          - **Mac with Apple chip (M1 or newer)**: Rekon-Mac-AppleChip.zip. **Older Intel Mac**: Rekon-Mac-Intel.zip.
+            Open the zip, drag Rekon Accounting to Applications, then right-click it and choose Open the first time."

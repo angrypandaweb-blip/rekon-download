@@ -1,0 +1,44 @@
+{
+  "name": "rekon-desktop",
+  "productName": "Rekon Accounting",
+  "version": "1.0.0",
+  "description": "Rekon Accounting for Windows and Mac. Works offline and syncs when online.",
+  "author": "AnodeH Software Solutions",
+  "homepage": "https://www.anodeh.com/products/rekon",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:mac": "electron-builder --mac dir --x64 --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "za.anodeh.rekon",
+    "productName": "Rekon Accounting",
+    "copyright": "AnodeH Software Solutions",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "offline.html", "build/icon.png"],
+    "win": {
+      "icon": "build/icon.png",
+      "artifactName": "Rekon-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Rekon Accounting"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.finance",
+      "identity": null,
+      "target": ["dir"]
+    }
+  }
+}
