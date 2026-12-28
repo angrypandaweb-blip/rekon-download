@@ -18,4 +18,4 @@ Rekon desktop opens the same Rekon as the website (https://rekon-8f69c.web.app),
 
 Every push to `main` builds the installers and publishes them as the latest release. Bump `version` in `package.json` for a new version number.
 
-Powered by AnodeH. Owned by AnodeH Software Solutions.
+Powered by AnodeH. Owned by AnodeH SE.

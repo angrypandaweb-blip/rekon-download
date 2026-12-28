@@ -90,7 +90,7 @@ app.whenReady().then(() => {
 
   const reload = { label: 'Reload', accelerator: 'CmdOrCtrl+R', click: () => win && win.webContents.reload() };
   const home = { label: 'Rekon home', accelerator: 'CmdOrCtrl+Shift+H', click: () => win && win.loadURL(HOME) };
-  const about = { label: 'About Rekon Accounting', click: () => dialog.showMessageBox(win, { type: 'info', title: 'Rekon Accounting', message: 'Rekon Accounting ' + app.getVersion(), detail: 'Powered by AnodeH. Owned by AnodeH Software Solutions.\nWorks offline and syncs your books when you are online.' }) };
+  const about = { label: 'About Rekon Accounting', click: () => dialog.showMessageBox(win, { type: 'info', title: 'Rekon Accounting', message: 'Rekon Accounting ' + app.getVersion(), detail: 'Powered by AnodeH. Owned by AnodeH SE.\nWorks offline and syncs your books when you are online.' }) };
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(process.platform === 'darwin' ? [{ label: 'Rekon Accounting', submenu: [about, { type: 'separator' }, { role: 'hide' }, { role: 'hideOthers' }, { role: 'unhide' }, { type: 'separator' }, { role: 'quit' }] }] : []),
     { label: 'File', submenu: [home, reload, { type: 'separator' }, process.platform === 'darwin' ? { role: 'close' } : { role: 'quit' }] },
