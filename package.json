@@ -3,7 +3,7 @@
   "productName": "Rekon Accounting",
   "version": "1.0.0",
   "description": "Rekon Accounting for Windows and Mac. Works offline and syncs when online.",
-  "author": "AnodeH Software Solutions",
+  "author": "AnodeH SE",
   "homepage": "https://www.anodeh.com/products/rekon",
   "main": "main.js",
   "private": true,
@@ -19,7 +19,7 @@
   "build": {
     "appId": "za.anodeh.rekon",
     "productName": "Rekon Accounting",
-    "copyright": "AnodeH Software Solutions",
+    "copyright": "AnodeH SE",
     "directories": { "output": "dist", "buildResources": "build" },
     "files": ["main.js", "preload.js", "offline.html", "build/icon.png"],
     "win": {
